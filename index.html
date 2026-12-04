@@ -13,7 +13,7 @@
 body{background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans","Noto Sans Arabic",Inter,system-ui,sans-serif;max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:84px;font-size:15px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
 #splash{position:fixed;inset:0;background:#0F4C45;color:#FBF6EA;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .65s ease,visibility .65s ease}
 #splash.hide{opacity:0;visibility:hidden;pointer-events:none}
 #splash .sp-logo{animation:spPop .7s cubic-bezier(.2,.8,.2,1)}
@@ -33,6 +33,7 @@ main{padding:0 14px}
 .tab{white-space:nowrap;padding:8px 13px;border-radius:12px;font-weight:700;font-size:13.5px;color:var(--ink2);border:1.5px solid transparent}
 .tab.on{background:var(--card);border-color:var(--gold);color:var(--ink);box-shadow:0 2px 6px rgba(80,60,30,.1)}
 .badge{display:inline-block;background:var(--pro);color:#fff;border-radius:7px;padding:1px 6px;font-size:10.5px;font-weight:800;margin-left:4px;vertical-align:1px}
+.cat-pill{display:inline-block;background:var(--bg);border:1px solid var(--bd);color:var(--ink2);border-radius:8px;padding:2px 8px;font-size:11px;font-weight:700;margin-bottom:4px}
 .card{background:var(--card);border:1.5px solid var(--bd);border-radius:18px;padding:13px;margin-bottom:10px;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 6px 16px rgba(70,50,15,.10)}
 .task{display:flex;gap:11px;align-items:flex-start}
 .task.done{background:#E3EEE6;border-color:var(--sage)}.task.pop{animation:pop .7s}
@@ -67,7 +68,7 @@ h1,h2,.timer,.code{font-family:"Fraunces","Amiri",serif}[dir=rtl] h1,[dir=rtl] h
 h2.h{font-size:21px;margin:0 0 6px}h3{margin:12px 0 6px;font-size:15px}.sub{color:var(--ink2);margin:0 0 12px;line-height:1.45}
 .opt{display:block;width:100%;text-align:left;padding:14px;margin-bottom:8px;border-radius:16px;background:var(--card);border:2px solid var(--bd);font-weight:700}
 .opt small{display:block;font-weight:400;color:var(--ink2);margin-top:2px}.opt.on{border-color:var(--teal);background:#E2EFEC}
-input,textarea{width:100%;font:inherit;padding:11px;border-radius:12px;border:1.5px solid var(--bd);background:var(--card);color:var(--ink);margin-bottom:8px}
+input,textarea,select{width:100%;font:inherit;padding:11px;border-radius:12px;border:1.5px solid var(--bd);background:var(--card);color:var(--ink);margin-bottom:8px}
 .row{display:flex;gap:8px;align-items:center}.row>*{margin-bottom:0}
 .gc{display:flex;gap:12px;align-items:center;width:100%;text-align:left}
 .gc .ic{font-size:30px;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:var(--bg);flex:none}
@@ -103,30 +104,33 @@ const CELEB_DEF={
 const TRAV_DEF=[["Before You Leave (Home Prep)",["Empty all trash bins","Clear perishable fridge food","Run and empty dishwasher / laundry","Unplug appliances and lock windows","Turn heating to frost-protect"]],["Never-Forget Essentials",["Passport / ID","Bank cards","Chargers","Medications","Travel documents saved offline"]],["Suitcase & Outfits",["Clothes","Toiletries","Shoes"]],["Welcome Home Reset",["Air out the rooms","Fresh bed sheets","Unpack and start laundry"]]];
 const PAMP=[["Hair Oil / Mask","Warm the oil, work through lengths, wrap and leave to sink in"],["Gentle Facial Cleanse & Mask","Cleanse slowly, apply mask, rest your eyes"],["Body Moisturise","Long, unhurried strokes, arms to feet"],["Herbal Tea & Calm Scent","Brew something warm and sit with it"]];
 const REC=[{n:"15-Min Lemon Herb Chicken",t:"15 min",ing:["Chicken breast","Lemons","Garlic","Mixed herbs","Olive oil"],m:"Slice chicken thin, marinate in lemon, garlic and herbs, pan-fry 5 mins a side."},{n:"Creamy Garlic Pasta",t:"20 min",ing:["Pasta","Garlic","Double cream","Parmesan","Parsley"],m:"Boil pasta, soften garlic, stir in cream and parmesan, toss together."},{n:"5-Min Cardamom & Date Guest Treats",t:"5 min",ing:["Medjool dates","Cardamom pods","Pistachios","Dark chocolate"],m:"Stone dates, fill with crushed pistachio, dust with cardamom, drizzle chocolate."},{n:"One-Pan Chickpea & Spinach Curry",t:"20 min",ing:["Tinned chickpeas","Baby spinach","Coconut milk","Curry paste","Onion"],m:"Soften onion, stir in paste, add chickpeas and coconut milk, wilt in spinach."},{n:"Easy Shakshuka",t:"25 min",ing:["Eggs","Tinned tomatoes","Peppers","Cumin","Feta"],m:"Simmer tomatoes with peppers and cumin, crack in eggs, cover until set."},{n:"Overnight Oats",t:"5 min",ing:["Oats","Oat milk","Greek yogurt","Honey","Berries"],m:"Stir together, chill overnight, top with berries."}];
+const FAV_CATS=["All","Cleaners","Scents & Diffusers","Organisers","Self-Care","Hosting & Kitchen"];
 const FAV_DEF=[
-  {n:"Microfibre Glass & Surface Cloths",d:"Streak-free wipe downs with just water — gentle on every surface.",u:"https://www.amazon.co.uk/s?k=microfibre+cleaning+cloths"},
-  {n:"Clear Stackable Pantry & Fridge Bins",d:"Keeps snacks, tea and fridge shelves calm and easy to see.",u:"https://www.amazon.co.uk/s?k=clear+fridge+organiser+bins"},
-  {n:"Warm Linen & Cedarwood Reed Diffuser",d:"Effortless welcoming scent for the entryway before guests arrive.",u:"https://www.amazon.co.uk/s?k=reed+diffuser+linen+cedarwood"},
-  {n:"Rosemary & Castor Hair Oil Applicator",d:"For your weekly pamper reset ritual without the mess.",u:"https://www.amazon.co.uk/s?k=rosemary+hair+oil+applicator"}
+  {c:"Cleaners",n:"Microfibre Glass & Surface Cloths",d:"Streak-free wipe downs with just water — gentle on every surface.",u:"https://www.amazon.co.uk/s?k=microfibre+cleaning+cloths"},
+  {c:"Organisers",n:"Clear Stackable Pantry & Fridge Bins",d:"Keeps snacks, tea and fridge shelves calm and easy to see.",u:"https://www.amazon.co.uk/s?k=clear+fridge+organiser+bins"},
+  {c:"Scents & Diffusers",n:"Warm Linen & Cedarwood Reed Diffuser",d:"Effortless welcoming scent for the entryway before guests arrive.",u:"https://www.amazon.co.uk/s?k=reed+diffuser+linen+cedarwood"},
+  {c:"Self-Care",n:"Rosemary & Castor Hair Oil Applicator",d:"For your weekly pamper reset ritual without the mess.",u:"https://www.amazon.co.uk/s?k=rosemary+hair+oil+applicator"}
 ];
 const GUIDES=[
-  ["favs","💛","Curated Favourites & Finds","Recommended home, hosting & self-care essentials",0],
+  ["favs","💛","Curated Favourites & Finds","Cleaners, scents, organisers & self-care picks",0],
   ["celeb","✨","Celebrations & Occasions Prep","Seasonal gatherings, festive season & family celebrations",1],
   ["hosting","🕯️","Hosting & Guest Prep Guide","Before guests arrive, timer & post-visit reset",1],
   ["travel","🧳","Travel Reset & To Pack Guide","Before you leave, what to pack, welcome home",1],
   ["pamper","🌿","Skincare & Haircare Pamper Reset","A gentle weekly ritual in four steps",1],
   ["recipes","🍋","Recipe Book & Smart Grocery Sync","Quick recipes that feed your To Buy list",1]
 ];
-const S={lang:(navigator.language||'').startsWith('ar')?'ar':'en',bin:null,ready:false,stamp:null,pro:DEV_PREVIEW,tab:"today",view:"home",en:"all",tm:0,sel:0,wkOff:0,calMonth:false,guide:null,ctab:"seasonal",ntab:"notes",tasks:[],id:1,ck:{},gLists:{},favs:null,editK:null,notes:[],buy:[],recs:[],ro:null,code:null,justDone:null,ob:{step:0,size:null,hh:[],vibe:null}};
+const S={lang:(navigator.language||'').startsWith('ar')?'ar':'en',bin:null,ready:false,stamp:null,pro:DEV_PREVIEW,tab:"today",view:"home",en:"all",tm:0,sel:0,wkOff:0,calMonth:false,guide:null,ctab:"seasonal",ftab:"All",ntab:"notes",tasks:[],id:1,ck:{},gLists:{},favs:null,editFav:null,editK:null,notes:[],buy:[],recs:[],ro:null,code:null,justDone:null,ob:{step:0,size:null,hh:[],vibe:null}};
 const T={left:0,run:false,id:null};
-const KEY='tidily-prod-v5';
+const KEY='tidily-prod-v6';
 function setDir(){const a=S.lang==='ar';document.documentElement.dir=a?'rtl':'ltr';document.documentElement.lang=a?'ar':'en-GB'}
 function setLang(){S.lang=S.lang==='ar'?'en':'ar';if(!S.ready){render();onb()}else{closeM();render()}}
 let ownerTaps=0,ownerTimer=null;
 function tapLogo(){ownerTaps++;clearTimeout(ownerTimer);ownerTimer=setTimeout(()=>ownerTaps=0,2000);if(ownerTaps>=5){ownerTaps=0;S.pro=!S.pro;save();render();toast(S.pro?"Owner Pro Mode: ON":"Owner Pro Mode: OFF")}}
 const AR={[`Add My Own Recipe`]:`أضف وصفتي`,[`Free`]:`مجاني`,[`Pro`]:`برو`,[`Home`]:`الرئيسية`,[`Calendar`]:`التقويم`,[`Lifestyle`]:`نمط الحياة`,[`Notes`]:`ملاحظاتي`,[`My Notes`]:`ملاحظاتي`,[`All energy`]:`أي طاقة`,[`Low energy · 3 gentle tasks`]:`طاقة منخفضة · 3 مهام لطيفة`,[`Medium`]:`متوسطة`,[`High`]:`عالية`,[`Any time`]:`أي وقت`,[`Today`]:`اليوم`,[`Weekly`]:`أسبوعي`,[`Every 2 Weeks`]:`كل أسبوعين`,[`Monthly & Seasonal Reset`]:`إعادة ضبط شهرية وموسمية`,[`This Weekend`]:`نهاية الأسبوع`,[`Later`]:`لاحقاً`,[`Tomorrow`]:`غداً`,[`This weekend`]:`نهاية الأسبوع`,[`Bring back to today`]:`أعدها لليوم`,[`Low energy`]:`طاقة منخفضة`,[`Medium energy`]:`طاقة متوسطة`,[`High energy`]:`طاقة عالية`,[`every 2 weeks`]:`كل أسبوعين`,[`monthly`]:`شهرياً`,
 [`‹ Prev`]:`‹ السابق`,[`Next ›`]:`التالي ›`,[`Expand Month`]:`عرض الشهر`,[`Week View`]:`عرض الأسبوع`,[`Move to Today`]:`انقل لليوم`,[`Edit`]:`تعديل`,[`Delete`]:`حذف`,
-[`Curated Favourites & Finds`]:`مفضلات ومنتجات مختارة`,[`Recommended home, hosting & self-care essentials`]:`أدوات منزلية ومنتجات ضيافة وعناية مقترحة`,[`View on Amazon`]:`عرض على أمازون`,[`As an Amazon Associate, Tidily may earn a small commission from qualifying purchases at no extra cost to you.`]:`بصفتنا شركاء لأمازون، قد يحصل تطبيق تيدلي على عمولة بسيطة من المشتريات المؤهلة دون أي تكلفة إضافية عليك.`,[`Add Favourite Product (Owner)`]:`إضافة منتج مفضل (للمالك)`,[`Product title`]:`اسم المنتج`,[`Short note on why you love it`]:`وصف قصير لماذا تحبين هذا المنتج`,[`Amazon affiliate link (https://...)`]:`رابط أمازون الخاص بكِ (https://...)`,[`Add Product`]:`إضافة المنتج`,
+[`Curated Favourites & Finds`]:`مفضلات ومنتجات مختارة`,[`Cleaners, scents, organisers & self-care picks`]:`قسم المنظفات، المعطرات، المنظمات ومنتجات العناية`,[`All`]:`الكل`,[`Cleaners`]:`المنظفات`,[`Scents & Diffusers`]:`المعطرات`,[`Organisers`]:`المنظمات`,[`Self-Care`]:`العناية`,[`Hosting & Kitchen`]:`الضيافة والمطبخ`,
+[`View on Amazon`]:`عرض على أمازون`,[`As an Amazon Associate, Tidily may earn a small commission from qualifying purchases at no extra cost to you.`]:`بصفتنا شركاء لأمازون، قد يحصل تطبيق تيدلي على عمولة بسيطة من المشتريات المؤهلة دون أي تكلفة إضافية عليك.`,
+[`+ Add Favourite Product`]:`+ إضافة منتج مفضل`,[`Add Favourite Product`]:`إضافة منتج مفضل`,[`Edit Product`]:`تعديل المنتج`,[`Save Changes`]:`حفظ التعديلات`,[`Category`]:`القسم`,[`Or type a new category name (optional)`]:`أو اكتبي اسم قسم جديد (اختياري)`,[`Product title`]:`اسم المنتج`,[`Short note on why you love it`]:`وصف قصير لماذا تحبين هذا المنتج`,[`Amazon affiliate link (https://...)`]:`رابط أمازون الخاص بكِ (https://...)`,[`Add Product`]:`إضافة المنتج`,[`No products in this category yet.`]:`لا توجد منتجات في هذا القسم بعد.`,
 [`Nothing postponed to this weekend yet.`]:`لا توجد مهام مؤجلة لنهاية الأسبوع بعد.`,[`Nothing waiting. Postponed tasks will rest here.`]:`لا شيء ينتظر. المهام المؤجلة تستريح هنا.`,[`Nothing here for this filter. A clear list is a good thing.`]:`لا مهام تطابق هذا الفلتر. القائمة الفارغة أمر جيد.`,[`Share today's list`]:`شارك مهام اليوم`,[`+ Add Task`]:`+ إضافة مهمة`,[`Everything you set for today is done. Rest well.`]:`اكتملت كل مهام اليوم. وقت الراحة.`,[`A little care goes a long way. You are doing lovely.`]:`القليل من العناية يصنع فرقاً كبيراً. تقدّم جميل.`,[`Start with one small thing. That is plenty.`]:`شيء صغير واحد يكفي للبداية.`,
 [`Tucked into Later. No rush.`]:`نقلناها إلى لاحقاً. لا استعجال.`,[`Moved to This Weekend`]:`نُقلت إلى نهاية الأسبوع`,[`Moved to tomorrow`]:`نُقلت إلى الغد`,[`Back on today`]:`عادت إلى اليوم`,[`Added`]:`تمت الإضافة`,[`Time. Lovely work.`]:`انتهى الوقت. عمل رائع.`,[`Your plan is ready`]:`خطتك جاهزة`,[`Founding Pass active`]:`باقة المؤسسين مفعّلة`,
 [`Bin day`]:`يوم جمع القمامة`,[`Pick your collection day for a gentle nudge the evening before.`]:`اختر يوم الجمع لتذكير لطيف مساء اليوم السابق.`,[`A free day. Add something or enjoy the space.`]:`يوم فارغ. أضف شيئاً أو استمتع بالمساحة.`,[`Bin day today. Bins out whenever you are ready.`]:`اليوم يوم جمع القمامة. أخرج السلال حين تكون جاهزاً.`,[`Bin day is tomorrow. A quick bins-out this evening makes the morning lighter.`]:`غداً يوم جمع القمامة. إخراج السلال مساءً يخفف صباح الغد.`,[`Sun`]:`أحد`,[`Mon`]:`اثنين`,[`Tue`]:`ثلاثاء`,[`Wed`]:`أربعاء`,[`Thu`]:`خميس`,[`Fri`]:`جمعة`,[`Sat`]:`سبت`,
@@ -285,16 +289,36 @@ function guides(){
  if(S.guide)return guideView();
  return `<h2 class="h">Lifestyle & Home Guides</h2><p class="sub">Slow, kind routines for hosting, travel, celebrations & self-care.</p>`+GUIDES.map(g=>`<div class="card"><button class="gc" onclick="openG('${g[0]}')"><span class="ic">${g[1]}</span><span style="flex:1"><b>${g[2]}</b>${g[4]&&!S.pro?`<span class="badge">${g[0]==="recipes"?"Pro · 2 free":"Pro"}</span>`:""}<div class="meta">${g[3]}</div></span></button></div>`).join("")}
 function openG(g){const item=GUIDES.find(x=>x[0]===g);if(item&&item[4]&&!S.pro&&g!=="recipes"){paywall();return}S.guide=g;S.ro=null;S.editK=null;render()}
-function getFavs(){if(!S.favs)S.favs=[...FAV_DEF];return S.favs}
-function addFav(){const n=$("fn").value.trim(),d=$("fd").value.trim(),u=$("fu").value.trim();if(!n||!u)return;const f=getFavs();f.unshift({n,d,u});S.favs=f;toast("Added");render()}
-function delFav(i){const f=getFavs();f.splice(i,1);S.favs=f;render()}
+function getFavs(){if(!S.favs)S.favs=FAV_DEF.map(x=>({...x}));return S.favs}
+function favModal(idx){
+ const F=getFavs(),isEd=idx!==null&&idx!==undefined,item=isEd?F[idx]:{c:S.ftab!=="All"?S.ftab:"Cleaners",n:"",d:"",u:""};
+ const cats=[...new Set([...FAV_CATS.filter(x=>x!=="All"),...F.map(x=>x.c||"Cleaners")])];
+ $("modal").innerHTML=`<div class="ov" onclick="if(event.target===this)closeM()"><div class="sheet"><button class="x" onclick="closeM()" aria-label="Close">×</button><h2 class="h">${isEd?"Edit Product":"Add Favourite Product"}</h2>
+ <select id="fcat">${cats.map(c=>`<option value="${esc(c)}" ${item.c===c?"selected":""}>${esc(t1(c))}</option>`).join("")}</select>
+ <input id="fnewcat" placeholder="Or type a new category name (optional)">
+ <input id="fn" value="${esc(item.n)}" placeholder="Product title">
+ <input id="fd" value="${esc(item.d)}" placeholder="Short note on why you love it">
+ <input id="fu" value="${esc(item.u)}" placeholder="Amazon affiliate link (https://...)">
+ <button class="btn alt" onclick="saveFav(${isEd?idx:"null"})">${isEd?"Save Changes":"Add Product"}</button></div></div>`;
+}
+function saveFav(idx){
+ const nc=$("fnewcat").value.trim(),c=nc||$("fcat").value,n=$("fn").value.trim(),d=$("fd").value.trim(),u=$("fu").value.trim();
+ if(!n||!u)return;
+ const F=getFavs();
+ if(idx!==null&&idx!==undefined){F[idx]={c,n,d,u}}else{F.unshift({c,n,d,u})}
+ S.favs=F;S.ftab=c;closeM();toast("Added");render();
+}
+function delFav(i){const F=getFavs();F.splice(i,1);S.favs=F;render()}
 function guideView(){
  const g=S.guide,back=`<button class="back" onclick="S.guide=null;S.ro=null;S.editK=null;render()">‹ Guides</button>`;
  if(g==="favs"){
    const F=getFavs();
-   return back+`<h2 class="h">Curated Favourites & Finds</h2><p class="meta" style="margin-bottom:10px">As an Amazon Associate, Tidily may earn a small commission from qualifying purchases at no extra cost to you.</p>`+
-   (S.pro?`<div class="card"><b>Add Favourite Product (Owner)</b><div style="height:6px"></div><input id="fn" placeholder="Product title"><input id="fd" placeholder="Short note on why you love it"><input id="fu" placeholder="Amazon affiliate link (https://...)"><button class="btn alt" onclick="addFav()">Add Product</button></div>`:"")+
-   F.map((x,i)=>`<div class="card"><div class="row"><b style="flex:1">${esc(x.n)}</b>${S.pro?`<button class="ic-btn" aria-label="Delete" onclick="delFav(${i})">×</button>`:""}</div>${x.d?`<div class="meta">${esc(x.d)}</div>`:""}<a class="btn amz" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">View on Amazon ↗</a></div>`).join("");
+   const allCats=[...new Set([...FAV_CATS,...F.map(x=>x.c||"Cleaners")])];
+   const shown=F.map((x,i)=>({...x,idx:i})).filter(x=>S.ftab==="All"||(x.c||"Cleaners")===S.ftab);
+   return back+`<h2 class="h">Curated Favourites & Finds</h2><p class="meta" style="margin-bottom:8px">As an Amazon Associate, Tidily may earn a small commission from qualifying purchases at no extra cost to you.</p>`+
+   (S.pro?`<button class="btn alt" style="margin-bottom:10px" onclick="favModal(null)">+ Add Favourite Product</button>`:"")+
+   `<div class="tabs">${allCats.map(c=>`<button class="tab ${S.ftab===c?"on":""}" onclick="S.ftab='${esc(c)}';render()">${esc(c)}</button>`).join("")}</div>`+
+   (shown.length?shown.map(x=>`<div class="card"><span class="cat-pill">${esc(x.c||"Cleaners")}</span><div class="row"><b style="flex:1">${esc(x.n)}</b>${S.pro?`<button class="ic-btn" aria-label="Edit" onclick="favModal(${x.idx})">✎</button><button class="ic-btn" aria-label="Delete" onclick="delFav(${x.idx})">×</button>`:""}</div>${x.d?`<div class="meta">${esc(x.d)}</div>`:""}<a class="btn amz" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">View on Amazon ↗</a></div>`).join(""):`<div class="card meta" style="text-align:center;padding:24px">No products in this category yet.</div>`);
  }
  if(g==="celeb"){
    const ctabs=[["seasonal","Seasonal & Cultural"],["festive","Festive & Holiday"],["birthday","Birthdays & Gatherings"]];
