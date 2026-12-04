@@ -1,0 +1,19 @@
+{
+  "name": "Tidily — Calm Home & Lifestyle",
+  "short_name": "Tidily",
+  "description": "Gentle, ADHD-friendly home cleaning, celebrations, hosting and self-care planner.",
+  "start_url": "/tidily-app/",
+  "scope": "/tidily-app/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F3ECDD",
+  "theme_color": "#0F4C45",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
