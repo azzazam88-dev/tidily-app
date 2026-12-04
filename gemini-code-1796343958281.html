@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Tidily</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Noto+Sans+Arabic:wght@400;600;700;800&family=Fraunces:wght@600;700&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3ECDD;--card:#FFFDF8;--bd:#E0D2B4;--teal:#0F4C45;--cream:#FBF6EA;--coral:#B8325A;--sage:#1F7A57;--gold:#D9A93F;--ink:#17120E;--ink2:#4A4036;--pro:#8F6217;--link:#0F4C45;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13110E;--card:#1F1B16;--bd:#40372A;--ink:#F8F1E3;--ink2:#D6CCB8;--link:#7FD0BF;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#13110E;--card:#1F1B16;--bd:#40372A;--ink:#F8F1E3;--ink2:#D6CCB8;--link:#7FD0BF;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans","Noto Sans Arabic",Inter,system-ui,sans-serif;max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:84px;font-size:15px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);display:flex;align-items:center;gap:10px;padding:10px 14px}
+header h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.5px;flex:1;display:flex;align-items:center;gap:8px}
+.pro-tag{background:var(--pro);color:#fff;font-family:"Plus Jakarta Sans",sans-serif;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;letter-spacing:0}
+main{padding:0 14px}
+.banner{background:linear-gradient(150deg,#14605A,#0A3833);color:var(--cream);border:1.5px solid #C9A24A;box-shadow:0 10px 24px rgba(15,76,69,.28);border-radius:22px;padding:16px;display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.banner h2{margin:0 0 4px;font-size:19px}.banner p{margin:0;font-size:13.5px;opacity:.95;line-height:1.4}
+.bar{height:8px;background:rgba(253,251,247,.25);border-radius:9px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);border-radius:9px;transition:width .5s}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.chip{white-space:nowrap;padding:7px 12px;border-radius:99px;background:var(--card);border:1.5px solid var(--bd);font-weight:600;font-size:13px;color:var(--ink2)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.tab{white-space:nowrap;padding:8px 13px;border-radius:12px;font-weight:700;font-size:13.5px;color:var(--ink2);border:1.5px solid transparent}
+.tab.on{background:var(--card);border-color:var(--gold);color:var(--ink);box-shadow:0 2px 6px rgba(80,60,30,.1)}
+.badge{display:inline-block;background:var(--pro);color:#fff;border-radius:7px;padding:1px 6px;font-size:10.5px;font-weight:800;margin-left:4px;vertical-align:1px}
+.card{background:var(--card);border:1.5px solid var(--bd);border-radius:18px;padding:13px;margin-bottom:10px;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 6px 16px rgba(70,50,15,.10)}
+.task{display:flex;gap:11px;align-items:flex-start}
+.task.done{background:#E3EEE6;border-color:var(--sage)}.task.pop{animation:pop .7s}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.035);box-shadow:0 0 0 8px rgba(31,122,87,.3)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.task.pop{animation:none}.bar i{transition:none}}
+.ck{width:30px;height:30px;flex:none;border-radius:50%;border:2.5px solid var(--sage);display:grid;place-items:center;color:#fff;font-weight:800;background:var(--card)}
+.done .ck,.ck.on{background:var(--sage)}
+.task b{display:block;font-size:15.5px}.done b{text-decoration:line-through;color:var(--ink2)}
+.meta{font-size:12.5px;color:var(--ink2);margin-top:2px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.sm{padding:6px 11px;border-radius:10px;border:1.5px solid var(--bd);font-size:12.5px;font-weight:700;color:var(--ink2);background:var(--bg)}
+.btn{display:block;width:100%;background:var(--coral);color:#fff;font-weight:800;padding:13px;border-radius:14px;text-align:center;box-shadow:0 3px 0 #7E2142}
+.btn.alt{background:var(--teal);box-shadow:0 3px 0 #07302B}.btn.wa{background:#1F7A4D;box-shadow:0 3px 0 #155836}
+.fab{position:fixed;right:max(16px,calc(50% - 224px));bottom:calc(86px + env(safe-area-inset-bottom,0px));background:var(--coral);color:#fff;font-weight:800;padding:13px 18px;border-radius:99px;box-shadow:0 6px 16px rgba(184,50,90,.4);z-index:8}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--card);border-top:1.5px solid var(--bd);display:flex;padding:6px 6px calc(8px + env(safe-area-inset-bottom,0px));z-index:9}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:700;color:var(--ink2);padding:5px}
+nav button span{font-size:21px}nav .on{color:var(--link)}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.day{flex:none;width:52px;padding:8px 0;border-radius:14px;background:var(--card);border:1.5px solid var(--bd);text-align:center;font-size:12px;font-weight:600;color:var(--ink2)}
+.day b{display:block;font-size:18px;color:var(--ink)}.day.on{background:var(--teal);border-color:var(--teal);color:var(--cream)}.day.on b{color:var(--cream)}
+.day i{display:block;width:6px;height:6px;background:var(--gold);border-radius:50%;margin:3px auto 0}
+h1,h2,.timer,.code{font-family:"Fraunces","Amiri",serif}[dir=rtl] h1,[dir=rtl] h2{font-family:"Amiri","Fraunces",serif}[dir=rtl] .timer,[dir=rtl] .code{font-family:"Plus Jakarta Sans",sans-serif}
+[dir=rtl] body{line-height:1.6}[dir=rtl] .fab{right:auto;left:max(16px,calc(50% - 224px))}[dir=rtl] .x{float:left}[dir=rtl] .li,[dir=rtl] .opt,[dir=rtl] .gc{text-align:right}[dir=rtl] .badge{margin-left:0;margin-right:4px}
+@keyframes fly{to{transform:translateY(-130px) rotate(200deg);opacity:0}}.lf{position:fixed;font-size:22px;animation:fly 1s forwards;z-index:25;pointer-events:none}@media (prefers-reduced-motion:reduce){.lf{display:none}}
+.ov{position:fixed;inset:0;background:rgba(31,26,23,.55);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:480px;max-height:88vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+.full{align-items:stretch}.full .sheet{border-radius:0;max-height:none;display:flex;flex-direction:column;justify-content:center}
+h2.h{font-size:21px;margin:0 0 6px}h3{margin:12px 0 6px;font-size:15px}.sub{color:var(--ink2);margin:0 0 12px;line-height:1.45}
+.opt{display:block;width:100%;text-align:left;padding:14px;margin-bottom:8px;border-radius:16px;background:var(--card);border:2px solid var(--bd);font-weight:700}
+.opt small{display:block;font-weight:400;color:var(--ink2);margin-top:2px}.opt.on{border-color:var(--teal);background:#E2EFEC}
+input,textarea{width:100%;font:inherit;padding:11px;border-radius:12px;border:1.5px solid var(--bd);background:var(--card);color:var(--ink);margin-bottom:8px}
+.row{display:flex;gap:8px;align-items:center}.row>*{margin-bottom:0}
+.gc{display:flex;gap:12px;align-items:center;width:100%;text-align:left}
+.gc .ic{font-size:30px;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:var(--bg);flex:none}
+.li{display:flex;gap:10px;align-items:center;padding:9px 2px;border-bottom:1px solid var(--bd);width:100%;text-align:left}.li:last-child{border:0}
+.li .ck{width:24px;height:24px;font-size:13px;border-width:2px}
+.timer{font-size:34px;font-weight:800;text-align:center;color:var(--link);margin:6px 0}
+.toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;z-index:30;font-weight:700;font-size:13.5px;text-align:center;max-width:90%}
+.back{font-weight:800;color:var(--link);margin-bottom:8px}.x{float:right;font-size:22px;color:var(--ink2)}
+.code{font-size:38px;font-weight:800;letter-spacing:10px;text-align:center;color:var(--pro)}
+</style></head><body>
+<div id="app"></div><div id="modal"></div><div id="toast"></div>
+<script>
+const DEV_PREVIEW = false; // Set to true only when testing Pro features locally
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LIB=[["Home Details",0,[["Empty Trash Bins",5,1],["Declutter One Drawer",10,1],["Wipe Light Switches & Handles",5,1],["Clean Phone & Laptop Screens",5,1]]],["Car & Outdoors",0,[["Quick Car Reset & Trash Out",15,2],["Sweep Balcony / Patio",10,2],["Water & Trim Plants",10,1]]],["Pet Care",0,[["Clean Pet Bed / Cage",10,2],["Wash Pet Food & Water Bowls",5,1]]],["Skincare & Haircare",1,[["AM/PM Skincare Routine",5,1],["Hair Oil / Deep Mask",15,1],["Face Exfoliation & Mask",10,1],["Wash Makeup & Hair Brushes",10,2],["Check Skincare Expiry Dates",5,1]]]];
+const HOST=[["Entryway & Scent",["Clear shoes and coats","Light a candle or diffuser"]],["Guest Bathroom Reset",["Fresh hand towel","Wipe sink and mirror","Spare loo roll"]],["Living Room & Refreshments",["Plump cushions, clear surfaces","Set out glasses and snacks","Kettle ready"]],["Cozy Lighting",["Switch to lamps","Soft playlist on"]],["After Guests Leave",["Load glasses and plates into dishwasher","Return spare blankets and plump cushions","Empty guest bin and air out the room"]]];
+const CELEB={
+  ramadan:[["Pantry & Coffee Station",["Clear fridge space for Suhoor and Iftar prep","Organise dates, Arabic coffee, tea and spices","Stock up on freezer-friendly basics"]],["Prayer & Quiet Corner",["Fresh prayer mats and clean tasbih","Soft lamp or fairy lights in a quiet nook","Keep Quran and daily reminders within reach"]],["Warm Ramadan Touches",["Hang subtle lanterns or crescent decor","Set a gentle evening incense or diffuser routine"]],["Eid Readiness (Last 10 Nights)",["Steam Eid outfits and polish shoes","Prep Eid gift envelopes and guest treats","Quick guest bathroom & living room refresh"]]],
+  festive:[["Guest Room & Coats",["Clear hallway coat rack for guests","Air out spare room and put on fresh bedding"]],["Dining & Table Setup",["Polish glasses and check tableware","Set aside candles, napkins and centrepiece"]],["Gift Wrapping Station",["Gather paper, tape, tags and scissors in one basket","Declutter one shelf for incoming gifts"]],["Cozy Winter Atmosphere",["Check fairy lights and lamps","Stock up on tea, hot chocolate and biscuits"]]],
+  birthday:[["Quick Home Tidy",["Clear living room surfaces and kitchen counters","Freshen up the guest bathroom"]],["Treats & Refreshments",["Clear fridge shelf for cake and drinks","Set out plates, cups and serviettes"]],["Celebration Setup",["Hang banner or balloons","Charge speaker and pick a happy playlist"]],["Post-Party Reset",["Bag up wrapping paper and recycling","Load dishwasher and wipe down table"]]]
+};
+const TRAV=[["Before You Leave (Home Prep)",["Empty all trash bins","Clear perishable fridge food","Run and empty dishwasher / laundry","Unplug appliances and lock windows","Turn heating to frost-protect"]],["Never-Forget Essentials",["Passport / ID","Bank cards","Chargers","Medications","Travel documents saved offline"]],["Suitcase & Outfits",["Clothes","Toiletries","Shoes"]],["Welcome Home Reset",["Air out the rooms","Fresh bed sheets","Unpack and start laundry"]]];
+const PAMP=[["Hair Oil / Mask","Warm the oil, work through lengths, wrap and leave to sink in"],["Gentle Facial Cleanse & Mask","Cleanse slowly, apply mask, rest your eyes"],["Body Moisturise","Long, unhurried strokes, arms to feet"],["Herbal Tea & Calm Scent","Brew something warm and sit with it"]];
+const REC=[{n:"15-Min Lemon Herb Chicken",t:"15 min",ing:["Chicken breast","Lemons","Garlic","Mixed herbs","Olive oil"],m:"Slice chicken thin, marinate in lemon, garlic and herbs, pan-fry 5 mins a side."},{n:"Creamy Garlic Pasta",t:"20 min",ing:["Pasta","Garlic","Double cream","Parmesan","Parsley"],m:"Boil pasta, soften garlic, stir in cream and parmesan, toss together."},{n:"5-Min Cardamom & Date Guest Treats",t:"5 min",ing:["Medjool dates","Cardamom pods","Pistachios","Dark chocolate"],m:"Stone dates, fill with crushed pistachio, dust with cardamom, drizzle chocolate."},{n:"One-Pan Chickpea & Spinach Curry",t:"20 min",ing:["Tinned chickpeas","Baby spinach","Coconut milk","Curry paste","Onion"],m:"Soften onion, stir in paste, add chickpeas and coconut milk, wilt in spinach."},{n:"Easy Shakshuka",t:"25 min",ing:["Eggs","Tinned tomatoes","Peppers","Cumin","Feta"],m:"Simmer tomatoes with peppers and cumin, crack in eggs, cover until set."},{n:"Overnight Oats",t:"5 min",ing:["Oats","Oat milk","Greek yogurt","Honey","
